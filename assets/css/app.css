@@ -1,0 +1,544 @@
+:root {
+  --sn-primary: #0f2f57;
+  --sn-secondary: #18b7ad;
+  --sn-accent: #33d0c3;
+  --sn-surface: #f5fbfc;
+  --sn-ink: #11243b;
+  --sn-muted: #6b7b8d;
+  --sn-border: rgba(17, 36, 59, 0.08);
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--sn-ink);
+  background:
+    linear-gradient(135deg, rgba(245, 251, 252, 0.84) 0%, rgba(237, 246, 251, 0.8) 100%),
+    url('../images/hero-background.png') center/cover fixed no-repeat;
+}
+
+body.public-shell,
+body.app-shell {
+  padding-top: 88px;
+}
+
+.navbar {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.62) 0%, rgba(240, 251, 251, 0.58) 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(15, 47, 87, 0.08);
+}
+
+.brand-mark {
+  letter-spacing: 0.04em;
+  color: var(--sn-primary) !important;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+}
+
+.navbar .nav-link {
+  color: var(--sn-primary) !important;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.6rem 0.95rem !important;
+  transition: all 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, var(--sn-secondary) 0%, var(--sn-primary) 100%);
+  box-shadow: 0 10px 24px rgba(24, 183, 173, 0.16);
+}
+
+.navbar .btn-dark {
+  background: linear-gradient(135deg, var(--sn-secondary) 0%, #0f8f9c 45%, var(--sn-primary) 100%) !important;
+  border: none !important;
+  box-shadow: 0 12px 24px rgba(15, 47, 87, 0.18);
+}
+
+.navbar .btn-dark:hover {
+  background: linear-gradient(135deg, #1bc8ba 0%, #149ca7 45%, #0c284b 100%) !important;
+}
+
+.navbar-toggler {
+  border: 1px solid rgba(15, 47, 87, 0.18);
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.7rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(24, 183, 173, 0.18);
+}
+
+.navbar .navbar-toggler-icon {
+  display: inline-block;
+  width: 1.35rem;
+  height: 1.35rem;
+  background-image: linear-gradient(var(--sn-primary), var(--sn-primary)),
+    linear-gradient(var(--sn-primary), var(--sn-primary)),
+    linear-gradient(var(--sn-primary), var(--sn-primary)) !important;
+  background-position: center 0.25rem, center 0.65rem, center 1.05rem;
+  background-repeat: no-repeat;
+  background-size: 1.25rem 0.12rem;
+}
+
+.btn-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-right: 0.45rem;
+  vertical-align: -0.2rem;
+}
+
+.dashboard-brand-mark {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dashboard-brand-logo {
+  width: 100%;
+  max-width: 170px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.18));
+}
+
+.hero-section {
+  background:
+    linear-gradient(90deg, rgba(7, 23, 42, 0.38) 0%, rgba(7, 23, 42, 0.18) 46%, rgba(7, 23, 42, 0.04) 100%),
+    radial-gradient(circle at top right, rgba(51, 208, 195, 0.06), transparent 22rem),
+    radial-gradient(circle at left center, rgba(15, 47, 87, 0.04), transparent 24rem),
+    url('../images/hero-logistics-background.png');
+  background-position: center, top right, left center, center;
+  background-size: cover, auto, auto, cover;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-attachment: scroll;
+}
+
+.hero-section h1,
+.hero-section .lead {
+  color: #ffffff !important;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.42);
+}
+
+.hero-section .section-badge {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--sn-primary);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.hero-section .btn-outline-dark {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.hero-section .btn-outline-dark:hover {
+  color: var(--sn-primary);
+  border-color: #ffffff;
+  background: #ffffff;
+}
+
+.hero-card,
+.stat-card,
+.panel-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--sn-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 50px rgba(15, 47, 87, 0.08);
+}
+
+.hero-card {
+  padding: 2rem;
+}
+
+.hero-logo-card {
+  max-width: 460px;
+  padding: 1rem 1.25rem;
+  border-radius: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 40px rgba(15, 47, 87, 0.14);
+}
+
+.hero-logo-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.stat-card,
+.panel-card {
+  padding: 1.5rem;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(15, 47, 87, 0.08);
+  color: var(--sn-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.feature-icon {
+  width: 3rem;
+  height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background: rgba(24, 183, 173, 0.14);
+  color: var(--sn-secondary);
+  font-weight: 700;
+}
+
+.product-preview-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  border: 1px solid var(--sn-border);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 40px rgba(15, 47, 87, 0.08);
+}
+
+.product-preview-media {
+  position: relative;
+  min-height: 150px;
+  padding: 1rem;
+  display: flex;
+  align-items: flex-start;
+  background:
+    linear-gradient(135deg, rgba(15, 47, 87, 0.08) 0%, rgba(24, 183, 173, 0.18) 100%),
+    url('../images/about-delivery-support.webp') center/cover no-repeat;
+}
+
+.product-preview-media-gallery {
+  min-height: 240px;
+  background: linear-gradient(135deg, rgba(15, 47, 87, 0.08) 0%, rgba(24, 183, 173, 0.18) 100%);
+}
+
+.product-preview-tag {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--sn-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.product-preview-gallery {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.35rem;
+  padding: 0.35rem;
+}
+
+.product-preview-gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.8rem;
+}
+
+.product-preview-body {
+  padding: 1.25rem;
+}
+
+.product-preview-meta {
+  color: #0b6f7e;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.process-step {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.process-step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--sn-secondary);
+}
+
+.about-image {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: #eef4f6;
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 50px rgba(15, 47, 87, 0.14);
+}
+
+.contact-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--sn-border);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.dashboard-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+
+.dashboard-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2rem 1.25rem;
+  background:
+    radial-gradient(circle at top, rgba(51, 208, 195, 0.18), transparent 16rem),
+    linear-gradient(180deg, #0f2f57 0%, #0a213e 100%);
+}
+
+.dashboard-content {
+  background:
+    linear-gradient(135deg, rgba(244, 250, 252, 0.88) 0%, rgba(236, 246, 250, 0.84) 100%),
+    radial-gradient(circle at top right, rgba(24, 183, 173, 0.12), transparent 20rem),
+    url('../images/hero-background.png') center/cover no-repeat;
+}
+
+.dashboard-link {
+  display: block;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.dashboard-link:hover,
+.dashboard-link.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.metric-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--sn-primary);
+}
+
+.table thead th {
+  color: var(--sn-muted);
+  font-weight: 600;
+}
+
+.login-shell {
+  min-height: calc(100vh - 72px);
+  background:
+    linear-gradient(135deg, rgba(247, 255, 255, 0.74) 0%, rgba(237, 246, 251, 0.7) 100%),
+    radial-gradient(circle at top left, rgba(24, 183, 173, 0.16), transparent 18rem),
+    radial-gradient(circle at right center, rgba(15, 47, 87, 0.12), transparent 24rem),
+    url('../images/hero-background.png') center/cover no-repeat;
+}
+
+.login-brand-panel,
+.login-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.login-brand-panel {
+  padding: 2rem;
+  border-radius: 1.4rem;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(235, 249, 248, 0.96));
+  border: 1px solid rgba(24, 183, 173, 0.18);
+  box-shadow: 0 24px 60px rgba(15, 47, 87, 0.1);
+}
+
+.login-brand-panel::after,
+.login-card::after {
+  content: '';
+  position: absolute;
+  inset: auto -4rem -4rem auto;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(24, 183, 173, 0.18), transparent 68%);
+  pointer-events: none;
+}
+
+.login-brand-logo {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  display: block;
+  margin-bottom: 1.5rem;
+  object-fit: contain;
+}
+
+.login-card {
+  border: 1px solid rgba(15, 47, 87, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(247, 252, 252, 0.98));
+}
+
+.login-outline .form-control {
+  min-height: 3.3rem;
+  border-radius: 1rem !important;
+  border-color: rgba(15, 47, 87, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.login-outline .form-control:focus {
+  border-color: rgba(24, 183, 173, 0.85);
+  box-shadow: 0 0 0 0.2rem rgba(24, 183, 173, 0.12);
+}
+
+.login-outline .form-label {
+  color: var(--sn-muted);
+}
+
+.login-submit-btn {
+  padding: 0.95rem 1.2rem;
+  font-weight: 600;
+  border: none !important;
+  background: linear-gradient(135deg, var(--sn-secondary) 0%, #1499a3 38%, var(--sn-primary) 100%) !important;
+  box-shadow: 0 16px 30px rgba(15, 47, 87, 0.18);
+}
+
+.login-submit-btn:hover {
+  background: linear-gradient(135deg, #20c8bb 0%, #148a96 38%, #0c284b 100%) !important;
+}
+
+.login-demo-btn {
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+
+.login-demo-admin {
+  color: var(--sn-primary);
+  background: rgba(15, 47, 87, 0.08);
+  border-color: rgba(15, 47, 87, 0.12);
+}
+
+.login-demo-client {
+  color: #0b6f7e;
+  background: rgba(24, 183, 173, 0.12);
+  border-color: rgba(24, 183, 173, 0.18);
+}
+
+.login-demo-btn:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--sn-secondary) 0%, var(--sn-primary) 100%);
+}
+
+@media (max-width: 991.98px) {
+  .navbar > .container {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .navbar-brand {
+    min-width: 0;
+    max-width: calc(100% - 4.5rem);
+    margin-right: 0;
+  }
+
+  .brand-lockup span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .navbar-toggler {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .navbar-collapse {
+    display: none !important;
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .navbar-collapse.show {
+    display: block !important;
+  }
+
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    padding-bottom: 1rem;
+  }
+
+  .brand-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .navbar-collapse.show {
+    margin-top: 0.75rem;
+    padding: 0.85rem;
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 16px 36px rgba(15, 47, 87, 0.12);
+  }
+
+  .navbar .nav-link,
+  .navbar .btn-dark {
+    width: 100%;
+    text-align: left;
+  }
+
+  .login-brand-panel {
+    text-align: center;
+  }
+
+  .login-brand-logo {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

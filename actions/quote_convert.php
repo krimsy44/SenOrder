@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../includes/app.php';
+
+require_login(['admin', 'staff']);
+
+$pdo = db();
+
+if (!$pdo instanceof PDO) {
+    set_flash('danger', 'Connexion à la base de données impossible.');
+    redirect_to('admin/quotes.php');
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    redirect_to('admin/quotes.php');
+}
+
+$quoteId = isset($_POST['id']) ? (int) $_POST['id'] : 0;
+if ($quoteId <= 0) {
+    set_flash('danger', 'Devis invalide.');
+    redirect_to('admin/quotes.php');
+}
+
+$existingOrder = $pdo->prepare('SELECT id FROM orders WHERE quote_id = :quote_id LIMIT 1');
+$existingOrder->execute(['quote_id' => $quoteId]);
+$orderId = $existingOrder->fetchColumn();
+
+if ($orderId !== false) {
+    set_flash('success', 'Ce devis est déjà converti en commande.');
+    redirect_to('admin/order_form.php?id=' . (int) $orderId);
+}
+
+redirect_to('admin/order_form.php?quote_id=' . $quoteId);
